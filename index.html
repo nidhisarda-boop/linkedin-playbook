@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>joblet CEO LinkedIn playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1F4F9; --card:#FFFFFF; --ink:#16202F; --muted:#5B6678; --line:#D6DDE8;
+  --cobalt:#2B47E8; --cobalt-soft:#E3E8FF; --amber:#F0A92B; --amber-soft:#FFF2D9;
+  --green:#1E7D4F; --green-soft:#DDF3E6; --danger:#B3261E; --danger-soft:#FBE3E1;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1520; --card:#18202E; --ink:#E7ECF4; --muted:#9AA6B8; --line:#2A3446;
+    --cobalt:#8C9DFF; --cobalt-soft:#232C52; --amber:#F5BD58; --amber-soft:#3A2E14;
+    --green:#6FD19D; --green-soft:#16382A; --danger:#F2867E; --danger-soft:#43201E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1520; --card:#18202E; --ink:#E7ECF4; --muted:#9AA6B8; --line:#2A3446;
+  --cobalt:#8C9DFF; --cobalt-soft:#232C52; --amber:#F5BD58; --amber-soft:#3A2E14;
+  --green:#6FD19D; --green-soft:#16382A; --danger:#F2867E; --danger-soft:#43201E; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 64px}
+h1{font-weight:800;font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 10px;max-width:18ch}
+.lede{color:var(--muted);margin:0 0 22px;max-width:62ch}
+.loop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 24px;color:var(--muted);font-size:.9rem}
+.loop b{color:var(--ink);font-weight:600}
+nav{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:20px}
+nav button{font:inherit;font-weight:600;background:transparent;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:9px 10px;cursor:pointer;white-space:nowrap}
+nav button[aria-selected="true"]{color:var(--ink);border-color:var(--amber)}
+section[hidden]{display:none}
+h2{font-size:1.4rem;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 16px;max-width:64ch;font-size:.95rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+label,.lbl{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
+textarea,input,select{width:100%;font:inherit;font-size:.95rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+textarea{resize:vertical}
+textarea.post{font-family:"Source Serif 4",Georgia,serif;font-size:1rem;line-height:1.6;min-height:220px}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+.mb{margin-bottom:14px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;background:var(--cobalt);color:var(--card);font-size:1rem}
+.btn:disabled,.ghost:disabled{opacity:.55;cursor:progress}
+.ghost{font:inherit;font-size:.85rem;font-weight:600;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 11px;cursor:pointer}
+.ghost:hover{border-color:var(--cobalt)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.status{color:var(--muted);font-size:.92rem;min-height:1.4em;margin:10px 0 0}
+.status.err{color:var(--danger)}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:24px 20px;color:var(--muted)}
+.empty strong{color:var(--ink);display:block;font-size:1.1rem;margin-bottom:4px}
+.tag{display:inline-block;font-size:.76rem;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--cobalt-soft);color:var(--cobalt);margin:0 4px 4px 0}
+.tag.amber{background:var(--amber-soft);color:var(--ink)}
+.tag.green{background:var(--green-soft);color:var(--green)}
+.tag.red{background:var(--danger-soft);color:var(--danger)}
+.rule{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.rule:first-of-type{border-top:0}
+.rule p{margin:0 0 4px}
+.rule .ev{color:var(--muted);font-size:.85rem}
+.group h3{font-size:1.05rem;margin:4px 0 2px}
+.group .gsub{color:var(--muted);font-size:.85rem;margin:0 0 6px}
+.score{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.score .num{font-size:3rem;font-weight:800;line-height:1;letter-spacing:-.03em}
+.score .verdict{font-family:"Source Serif 4",Georgia,serif;font-size:1.1rem;max-width:52ch}
+ul.clean{margin:0 0 12px;padding-left:1.1em}
+ul.clean li{margin-bottom:5px}
+.check{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:.95rem}
+.check .mark{flex:none;font-weight:800;width:1.2em}
+.check.pass .mark{color:var(--green)}.check.fail .mark{color:var(--danger)}
+.hookopt{font-family:"Source Serif 4",Georgia,serif;font-size:1.05rem;border-left:3px solid var(--amber);padding-left:12px;margin:0 0 8px}
+.exp{background:var(--amber-soft);border-radius:10px;padding:12px 14px;margin:12px 0}
+.post-item{padding:14px 0;border-top:1px solid var(--line)}
+.post-item:first-child{border-top:0}
+.post-item .hook{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.05rem;margin:0 0 6px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}
+@media (max-width:560px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.metrics label{font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:2px}
+.small{font-size:.85rem;color:var(--muted)}
+.trend{padding:12px 0;border-top:1px solid var(--line)}
+.trend:first-child{border-top:0}
+.trend .why{margin:4px 0;max-width:66ch}
+.idea{padding:14px 0;border-top:1px solid var(--line)}
+.idea:first-child{border-top:0}
+.idea .hook{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.12rem;margin:0 0 6px}
+.changelog li{font-size:.88rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>joblet CEO LinkedIn playbook</h1>
+  <p class="lede">The team writes the posts. Claude keeps the playbook, checks every draft against it, and learns from what trends and from how our own posts perform.</p>
+  <div class="loop" aria-label="How the loop works"><b>Feed trends</b> then <b>Check drafts</b> then <b>Log results</b> then the playbook updates itself</div>
+
+  <nav role="tablist">
+    <button role="tab" data-tab="check" aria-selected="true">Check a draft</button>
+    <button role="tab" data-tab="playbook" aria-selected="false">Playbook</button>
+    <button role="tab" data-tab="trends" aria-selected="false">Feed trends</button>
+    <button role="tab" data-tab="results" aria-selected="false">Log results</button>
+    <button role="tab" data-tab="ideas" aria-selected="false">Topic ideas</button>
+  </nav>
+
+  <!-- CHECK -->
+  <section id="tab-check">
+    <h2>Check a draft</h2>
+    <p class="sub">Paste a post the team wrote. Claude scores it against the playbook, flags problems, suggests sharper hooks, and names the experiment this post is running.</p>
+    <div class="panel">
+      <label for="draft">Draft post</label>
+      <textarea id="draft" class="post mb" placeholder="Paste the full LinkedIn post here"></textarea>
+      <div class="row mb">
+        <div><label for="reader">Main reader</label>
+          <select id="reader"><option>Job seekers and AI trainers</option><option>Employers and talent leaders</option><option>Founders and investors</option><option>Recruitment marketing peers</option></select></div>
+        <div><label for="writer">Written by</label><input id="writer" placeholder="Name"></div>
+      </div>
+      <div class="actions"><button class="btn" id="checkBtn">Check this draft</button></div>
+      <p class="status" id="checkStatus" aria-live="polite"></p>
+    </div>
+    <div id="checkOut"></div>
+  </section>
+
+  <!-- PLAYBOOK -->
+  <section id="tab-playbook" hidden>
+    <h2>Playbook</h2>
+    <p class="sub">Rules start as hypotheses from trending posts. They become proven once our own posts back them up, and get retired when they don’t. Edit anything by hand.</p>
+    <div id="pbStats" class="small mb"></div>
+    <div id="pbList"></div>
+    <div class="panel">
+      <label for="newRule">Add a rule</label>
+      <div class="row">
+        <input id="newRule" placeholder="e.g. Open with a specific number from joblet data" style="flex:3">
+        <select id="newRuleType" style="flex:1"><option value="do">Do</option><option value="avoid">Avoid</option></select>
+        <button class="ghost" id="addRule" style="flex:none">Add rule</button>
+      </div>
+    </div>
+    <details class="panel">
+      <summary style="cursor:pointer;font-weight:600">Recent playbook changes</summary>
+      <ul class="clean changelog" id="changelog"></ul>
+    </details>
+  </section>
+
+  <!-- TRENDS -->
+  <section id="tab-trends" hidden>
+    <h2>Feed trends</h2>
+    <p class="sub">Paste today’s top recruitment and AI posts from the US, up to 15. Separate posts with a line containing only three dashes (---). Add reactions or comments if you have them. Claude works out why each one landed and adds the patterns to the playbook as hypotheses.</p>
+    <div class="panel">
+      <textarea id="trendInput" class="post mb" placeholder="Post text&#10;Author: name, role&#10;Reactions: 2,400, Comments: 310&#10;---&#10;Next post..."></textarea>
+      <div class="actions"><button class="btn" id="trendBtn">Analyze and update playbook</button></div>
+      <p class="status" id="trendStatus" aria-live="polite"></p>
+    </div>
+    <div class="panel" id="trendListWrap"><h3 style="margin:0 0 6px;font-size:1.05rem">Recent trend analyses</h3><div id="trendList"></div></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="tab-results" hidden>
+    <h2>Log results</h2>
+    <p class="sub">About 48 hours after a post goes live, enter its numbers. When a few posts are in, run the review so the playbook promotes what worked and retires what didn’t.</p>
+    <div class="panel"><div class="actions"><button class="btn" id="learnBtn">Review results and update playbook</button><span class="small" id="learnHint"></span></div>
+      <p class="status" id="learnStatus" aria-live="polite"></p></div>
+    <div class="panel"><div id="postList"></div></div>
+  </section>
+
+  <!-- IDEAS -->
+  <section id="tab-ideas" hidden>
+    <h2>Topic ideas</h2>
+    <p class="sub">Topics for the team to write, based on what’s trending and what the playbook says works. Each comes with the experiment it would test.</p>
+    <div class="panel">
+      <div class="row mb">
+        <div><label for="ideaReader">For</label>
+          <select id="ideaReader"><option>Job seekers and AI trainers</option><option>Employers and talent leaders</option><option>Founders and investors</option><option>A mix</option></select></div>
+        <div><label for="ideaCount">How many</label><select id="ideaCount"><option>5</option><option selected>8</option></select></div>
+      </div>
+      <button class="btn" id="ideaBtn">Suggest topics</button>
+      <p class="status" id="ideaStatus" aria-live="polite"></p>
+    </div>
+    <div class="panel" id="ideaWrap" hidden><div id="ideaList"></div></div>
+    <details class="panel">
+      <summary style="cursor:pointer;font-weight:600">About joblet and the CEO</summary>
+      <p class="small">Every check and suggestion uses this. Shared with the team.</p>
+      <label for="ctx">Company context</label><textarea id="ctx" rows="5" class="mb"></textarea>
+      <label for="voice">CEO voice and background</label><textarea id="voice" rows="3" class="mb"></textarea>
+      <button class="ghost" id="saveCtx">Save context</button>
+    </details>
+  </section>
+</div>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+  const rid=()=>Math.random().toString(36).slice(2,9);
+  const DEF_CTX="joblet.ai is a job board built for distributed and remote work, with a strong focus on AI trainer jobs (people who train, rate and review AI models), plus healthcare, software and gig roles. Job seekers can search joblet conversationally inside ChatGPT. joblet sends applicants straight to the employer’s own application page. US first, expanding into India and Singapore.";
+  const DEF_VOICE="Founder-CEO of joblet.ai. Writes like an operator, not a marketer: specific, plainspoken, a little contrarian, backed by what they see on the platform.";
+  const STYLE="Use American English. Never use em dashes or double hyphens in anything you write for the post. Plain, punchy operator voice, not AI-sounding.";
+
+  let db=null,sample=null;
+  let pb={rules:[],changelog:[]},pbExists=false;
+  let posts=[],trends=[],meta={ctx:DEF_CTX,voice:DEF_VOICE};
+
+  // tabs
+  document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
+    document.querySelectorAll("section").forEach(s=>s.hidden=s.id!=="tab-"+b.dataset.tab);
+  });
+
+  function st(id,msg,err){const s=$(id);s.textContent=msg||"";s.classList.toggle("err",!!err)}
+  function errCopy(e){const c=e&&e.code;
+    if(c==="not_granted")return "This needs permission to use Claude. Reload the page to be asked again.";
+    if(c==="rate_limited")return "Too many requests at once. Wait a minute and try again.";
+    if(c==="nodb")return "The shared playbook isn’t available in this view. Open the page in Claude while signed in.";
+    return "That didn’t work this time. Try again.";}
+  function needAI(sid){if(!sample){st(sid,"Claude isn’t available in this view. Open the page in Claude.",true);return false}return true}
+
+  function rulesText(filter){
+    const r=pb.rules.filter(x=>x.status!=="retired"&&(!filter||filter(x)));
+    if(!r.length)return "(The playbook is empty so far.)";
+    return r.map(x=>`[${x.id}] (${x.status}, ${x.type}, wins ${x.wins||0}, losses ${x.losses||0}, seen in trends ${x.trendHits||0}x) ${x.text}`).join("\n");
+  }
+  function context(){return "Company context:\n"+meta.ctx+"\n\nCEO voice:\n"+meta.voice}
+
+  async function savePB(note){
+    if(!db)throw{code:"nodb"};
+    if(note){pb.changelog=[{at:Date.now(),note}].concat(pb.changelog||[]).slice(0,40)}
+    pb.updatedAt=Date.now();
+    await db.doc("playbook/main").set({rules:pb.rules,changelog:pb.changelog,updatedAt:pb.updatedAt});
+  }
+
+  // ---------- PLAYBOOK RENDER ----------
+  function renderPB(){
+    const list=$("pbList");list.replaceChildren();
+    const groups=[["proven","Proven","Backed by our own post results."],["testing","Testing","Seen in trending posts or added by hand, not yet proven on our posts."],["retired","Retired","Didn’t hold up. Kept for the record."]];
+    const measured=posts.filter(p=>p.results).length;
+    $("pbStats").textContent=`${pb.rules.filter(r=>r.status==="proven").length} proven, ${pb.rules.filter(r=>r.status==="testing").length} testing. Built from ${trends.length} trend batches and ${measured} measured posts.`;
+    if(!pb.rules.length){const e=el("div","empty");e.append(el("strong",null,"The playbook is empty"),document.createTextNode("Feed some trending posts or add a rule below to get it started."));list.appendChild(e)}
+    groups.forEach(([k,title,sub])=>{
+      const rs=pb.rules.filter(r=>r.status===k);if(!rs.length)return;
+      const g=el("div","panel group");g.append(el("h3",null,title+" ("+rs.length+")"),el("p","gsub",sub));
+      rs.forEach(r=>{
+        const row=el("div","rule");const left=el("div");
+        const t=el("span","tag "+(r.type==="avoid"?"red":"green"),r.type==="avoid"?"Avoid":"Do");
+        const p=el("p");p.append(t,document.createTextNode(" "+r.text));
+        left.append(p,el("div","ev",`Wins ${r.wins||0}, losses ${r.losses||0}, seen in trends ${r.trendHits||0}x${r.evidence?". "+r.evidence:""}`));
+        const acts=el("div","actions");
+        const edit=el("button","ghost","Edit");edit.onclick=async()=>{const v=prompt("Edit rule",r.text);if(v&&v.trim()&&v!==r.text){r.text=v.trim();await safe(()=>savePB("Edited a rule by hand"))}};
+        const tog=el("button","ghost",r.status==="retired"?"Restore":"Retire");tog.onclick=async()=>{r.status=r.status==="retired"?"testing":"retired";await safe(()=>savePB((r.status==="retired"?"Retired":"Restored")+" by hand: "+r.text))};
+        acts.append(edit,tog);row.append(left,acts);g.appendChild(row);
+      });
+      list.appendChild(g);
+    });
+    const cl=$("changelog");cl.replaceChildren();
+    (pb.changelog||[]).forEach(c=>cl.appendChild(el("li",null,new Date(c.at).toLocaleDateString()+": "+c.note)));
+    if(!(pb.changelog||[]).length)cl.appendChild(el("li",null,"No changes yet."));
+  }
+  async function safe(fn){try{await fn()}catch(e){alert(errCopy(e))}}
+  $("addRule").onclick=async()=>{const v=$("newRule").value.trim();if(!v)return;
+    pb.rules.push({id:rid(),text:v,type:$("newRuleType").value,status:"testing",wins:0,losses:0,trendHits:0,source:"manual"});
+    await safe(()=>savePB("Added by hand: "+v));$("newRule").value="";};
+
+  // ---------- CHECK ----------
+  function localChecks(t){
+    const f=[];
+    if(/\u2014|\u2013|--/.test(t))f.push("Has an em dash, en dash or double hyphen. Rewrite those sentences.");
+    const ph=t.match(/\[[^\]]{1,20}\]/g);if(ph)f.push("Unfilled placeholder: "+ph.slice(0,3).join(", ")+". Replace with real joblet data.");
+    const tags=(t.match(/#\w+/g)||[]).length;if(tags>3)f.push(`${tags} hashtags. Keep it to 3 or fewer.`);
+    if(/https?:\/\//.test(t))f.push("Has a link in the body. LinkedIn tends to show these to fewer people; consider moving it to the first comment.");
+    const words=t.trim().split(/\s+/).length;if(words>320)f.push(`${words} words. Long for a feed post; consider trimming.`);
+    return f;
+  }
+  $("checkBtn").onclick=async()=>{
+    const text=$("draft").value.trim();if(!text){st("checkStatus","Paste a draft first.",true);return}
+    if(!needAI("checkStatus"))return;
+    const btn=$("checkBtn");btn.disabled=true;st("checkStatus","Checking against the playbook…");$("checkOut").replaceChildren();
+    const local=localChecks(text);
+    const p=`You are the editor and playbook keeper for the LinkedIn presence of joblet.ai's CEO. The team writes posts; you check them.\n\n${context()}\n\nPLAYBOOK (rule ids in brackets):\n${rulesText()}\n\nHouse rules: ${STYLE} No invented statistics. No naming specific client companies.\n\nMain reader: ${$("reader").value}\n\nDRAFT:\n"""\n${text}\n"""\n\nReview the draft. Be direct and specific, like a senior editor. Return ONLY JSON, no code fences:\n{"score": 0-100 overall readiness, "verdict": one sentence, "rule_checks": [{"rule_id": id from playbook, "pass": true/false, "note": short}] for the rules that apply (max 8), "issues": [short strings: other problems, including any claim that sounds unverifiable or off-voice], "fixes": [up to 4 concrete edits, quote the line to change], "hooks": [3 alternative opening lines under 20 words, no em dashes], "experiment": {"variable": the single thing this post tests, e.g. "contrarian hook" or "personal story format", "hypothesis": one sentence}, "rules_tested": [rule ids this post is a fair test of]}`;
+    try{
+      const r=await sample.json(p,{modelTier:"default",cache:false});
+      renderCheck(r,local,text);st("checkStatus","");
+    }catch(e){st("checkStatus",errCopy(e),true)}
+    finally{btn.disabled=false}
+  };
+  function renderCheck(r,local,text){
+    const out=$("checkOut");out.replaceChildren();const c=el("div","panel");
+    const sc=el("div","score");sc.append(el("div","num",String(Math.round(Number(r.score)||0))),el("div","verdict",String(r.verdict||"")));c.appendChild(sc);
+    const flags=local.concat((r.issues||[]).map(String));
+    if(flags.length){c.appendChild(el("div","lbl","Fix before posting"));const u=el("ul","clean");flags.forEach(f=>u.appendChild(el("li",null,f)));c.appendChild(u)}
+    if((r.rule_checks||[]).length){c.appendChild(el("div","lbl","Against the playbook"));
+      r.rule_checks.forEach(k=>{const rule=pb.rules.find(x=>x.id===k.rule_id);const d=el("div","check "+(k.pass?"pass":"fail"));
+        d.append(el("span","mark",k.pass?"✓":"✗"),el("span",null,(rule?rule.text+". ":"")+String(k.note||"")));c.appendChild(d)})}
+    if((r.fixes||[]).length){c.appendChild(el("div","lbl","Suggested edits"));const u=el("ul","clean");r.fixes.forEach(f=>u.appendChild(el("li",null,String(f))));c.appendChild(u)}
+    if((r.hooks||[]).length){c.appendChild(el("div","lbl","Sharper opening lines"));r.hooks.forEach(h=>c.appendChild(el("p","hookopt",String(h))))}
+    const ex=r.experiment||{};const exb=el("div","exp");
+    exb.append(el("div","lbl","Experiment this post runs"),el("div",null,"Testing: "+String(ex.variable||"")),el("div","small",String(ex.hypothesis||"")));c.appendChild(exb);
+    const acts=el("div","actions");const save=el("button","btn","Approve and add to results log");
+    save.onclick=async()=>{save.disabled=true;try{
+      if(!db)throw{code:"nodb"};
+      const id=rid();const doc={text,hook:text.split("\n").find(l=>l.trim())||"",writer:$("writer").value.trim(),reader:$("reader").value,score:Number(r.score)||0,experiment:{variable:String(ex.variable||""),hypothesis:String(ex.hypothesis||"")},rulesTested:(r.rules_tested||[]).map(String),checkedAt:Date.now(),status:"approved"};
+      await db.collection("posts").doc(id).set(doc);save.textContent="Added to results log";
+    }catch(e){save.disabled=false;alert(errCopy(e))}};
+    acts.appendChild(save);c.appendChild(acts);out.appendChild(c);
+  }
+
+  // ---------- TRENDS ----------
+  $("trendBtn").onclick=async()=>{
+    const raw=$("trendInput").value.trim();if(!raw){st("trendStatus","Paste at least one post.",true);return}
+    if(!needAI("trendStatus"))return;if(!db){st("trendStatus",errCopy({code:"nodb"}),true);return}
+    const items=raw.split(/\n\s*---\s*\n/).map(s=>s.trim()).filter(Boolean).slice(0,15);
+    const btn=$("trendBtn");btn.disabled=true;st("trendStatus",`Analyzing ${items.length} posts…`);
+    const p=`You analyze trending LinkedIn posts about recruitment and AI in the US, to build a playbook for joblet.ai's CEO.\n\n${context()}\n\nCURRENT PLAYBOOK:\n${rulesText()}\n\nTRENDING POSTS:\n${items.map((t,i)=>`#${i+1}\n${t}`).join("\n\n")}\n\nFor each post, explain why it likely trended (hook, format, emotion, specificity, author credibility, timing). Then find patterns across posts that a job-board CEO could credibly use. Reinforce existing rules where the evidence matches instead of duplicating them. Ignore tactics that are spammy or engagement bait. Return ONLY JSON:\n{"posts":[{"summary":"under 15 words","hook_type":"","format":"","why":"1-2 sentences"}], "reinforce":[rule ids supported by these posts], "new_rules":[{"text":"imperative rule, under 18 words","type":"do" or "avoid","evidence":"which posts and why, short"}] (max 4), "takeaway":"one sentence on what today's batch says"}`;
+    try{
+      const r=await sample.json(p,{modelTier:"default",cache:false});
+      (r.reinforce||[]).forEach(id=>{const x=pb.rules.find(y=>y.id===id);if(x)x.trendHits=(x.trendHits||0)+1});
+      const added=(r.new_rules||[]).slice(0,4).filter(n=>n&&n.text).map(n=>({id:rid(),text:String(n.text),type:n.type==="avoid"?"avoid":"do",evidence:String(n.evidence||""),status:"testing",wins:0,losses:0,trendHits:1,source:"trend"}));
+      pb.rules=pb.rules.concat(added);
+      await savePB(`Trend batch of ${items.length}: ${added.length} new hypotheses, ${(r.reinforce||[]).length} reinforced`);
+      await db.collection("trends").doc(rid()).set({at:Date.now(),count:items.length,takeaway:String(r.takeaway||""),posts:(r.posts||[]).map(x=>({summary:String(x.summary||""),hook_type:String(x.hook_type||""),format:String(x.format||""),why:String(x.why||"")}))});
+      $("trendInput").value="";st("trendStatus",`Done. ${added.length} new hypotheses added, ${(r.reinforce||[]).length} existing rules reinforced.`);
+    }catch(e){st("trendStatus",errCopy(e),true)}finally{btn.disabled=false}
+  };
+  function renderTrends(){
+    const l=$("trendList");l.replaceChildren();
+    if(!trends.length){l.appendChild(el("p","small","No trend batches yet."));return}
+    trends.slice(0,5).forEach(b=>{const d=el("div","trend");
+      d.append(el("div","small",new Date(b.at).toLocaleDateString()+", "+b.count+" posts"),el("p","why",b.takeaway||""));
+      const det=el("details");det.appendChild(el("summary","small","Post by post"));
+      (b.posts||[]).forEach(p=>{const q=el("div","trend");const tg=el("div");if(p.hook_type)tg.appendChild(el("span","tag",p.hook_type));if(p.format)tg.appendChild(el("span","tag amber",p.format));q.append(el("strong",null,p.summary),tg,el("p","why small",p.why));det.appendChild(q)});
+      d.appendChild(det);l.appendChild(d)});
+  }
+
+  // ---------- RESULTS ----------
+  function rate(r){if(!r||!r.impressions)return null;return ((r.reactions||0)+2*(r.comments||0)+3*(r.reposts||0))/r.impressions*100}
+  function renderPosts(){
+    const l=$("postList");l.replaceChildren();
+    const pending=posts.filter(p=>p.results&&!p.learnedAt).length;
+    $("learnHint").textContent=pending?`${pending} new result${pending>1?"s":""} to learn from`:"Nothing new to learn from yet";
+    if(!posts.length){const e=el("div","empty");e.append(el("strong",null,"No approved posts yet"),document.createTextNode("Check a draft and approve it, and it shows up here."));l.appendChild(e);return}
+    posts.forEach(p=>{
+      const d=el("div","post-item");d.appendChild(el("p","hook",p.hook));
+      const tg=el("div");tg.appendChild(el("span","tag amber","Testing: "+(p.experiment&&p.experiment.variable||"")));
+      if(p.results){const er=rate(p.results);tg.appendChild(el("span","tag green",er==null?"Logged":"Engagement "+er.toFixed(1)+"%"))}
+      if(p.learnedAt)tg.appendChild(el("span","tag","In playbook"));
+      d.append(tg,el("div","small",`Checked ${new Date(p.checkedAt).toLocaleDateString()}, score ${p.score}${p.writer?", by "+p.writer:""}`));
+      const m=el("div","metrics");const fields=["impressions","reactions","comments","reposts"];const inputs={};
+      fields.forEach(f=>{const w=el("div");const id="m_"+p.id+"_"+f;const lb=el("label",null,f[0].toUpperCase()+f.slice(1));lb.htmlFor=id;
+        const i=el("input");i.type="number";i.min="0";i.id=id;i.inputMode="numeric";if(p.results&&p.results[f]!=null)i.value=p.results[f];inputs[f]=i;w.append(lb,i);m.appendChild(w)});
+      const acts=el("div","actions");const sv=el("button","ghost",p.results?"Update numbers":"Save numbers");
+      sv.onclick=async()=>{const r={};fields.forEach(f=>r[f]=Number(inputs[f].value)||0);if(!r.impressions){alert("Add impressions so posts can be compared fairly.");return}
+        sv.disabled=true;try{await db.collection("posts").doc(p.id).update({results:r,measuredAt:Date.now(),learnedAt:null})}catch(e){alert(errCopy(e))}sv.disabled=false};
+      const del=el("button","ghost","Remove");del.onclick=async()=>{if(confirm("Remove this post from the log?"))await safe(()=>db.collection("posts").doc(p.id).delete())};
+      acts.append(sv,del);d.append(m,acts);l.appendChild(d);
+    });
+  }
+  $("learnBtn").onclick=async()=>{
+    if(!needAI("learnStatus"))return;
+    const measured=posts.filter(p=>p.results);const fresh=measured.filter(p=>!p.learnedAt);
+    if(!fresh.length){st("learnStatus","Log numbers for at least one new post first.",true);return}
+    const btn=$("learnBtn");btn.disabled=true;st("learnStatus","Reviewing results…");
+    const fmt=p=>`- "${p.hook}" | tested: ${p.experiment&&p.experiment.variable} | rules tested: ${(p.rulesTested||[]).join(",")||"none"} | reader: ${p.reader} | impressions ${p.results.impressions}, reactions ${p.results.reactions}, comments ${p.results.comments}, reposts ${p.results.reposts}, engagement ${rate(p.results).toFixed(2)}%`;
+    const p=`You maintain the LinkedIn playbook for joblet.ai's CEO and learn from results.\n\nPLAYBOOK:\n${rulesText(x=>true)}\n\nEARLIER MEASURED POSTS (baseline, already counted):\n${measured.filter(x=>x.learnedAt).map(fmt).join("\n")||"(none)"}\n\nNEW MEASURED POSTS:\n${fresh.map(fmt).join("\n")}\n\nJudge each new post against the baseline (and against each other if there is no baseline). Engagement = (reactions + 2 x comments + 3 x reposts) / impressions. Be cautious: a single post is weak evidence, so only promote a rule to proven after at least 2 wins, and only retire after at least 2 losses with no wins. Return ONLY JSON:\n{"verdicts":[{"rule_id":"","result":"win" or "loss" or "unclear"}], "promote":[rule ids that now have enough evidence to be proven], "retire":[rule ids to retire], "new_rules":[{"text":"","type":"do" or "avoid","evidence":""}] (max 2, only if the results clearly show something new), "summary":"2 sentences on what we learned"}`;
+    try{
+      const r=await sample.json(p,{modelTier:"complex",cache:false});
+      (r.verdicts||[]).forEach(v=>{const x=pb.rules.find(y=>y.id===v.rule_id);if(!x)return;if(v.result==="win")x.wins=(x.wins||0)+1;if(v.result==="loss")x.losses=(x.losses||0)+1});
+      (r.promote||[]).forEach(id=>{const x=pb.rules.find(y=>y.id===id);if(x&&(x.wins||0)>=2)x.status="proven"});
+      (r.retire||[]).forEach(id=>{const x=pb.rules.find(y=>y.id===id);if(x&&(x.losses||0)>=2&&!(x.wins||0))x.status="retired"});
+      (r.new_rules||[]).slice(0,2).filter(n=>n&&n.text).forEach(n=>pb.rules.push({id:rid(),text:String(n.text),type:n.type==="avoid"?"avoid":"do",evidence:String(n.evidence||""),status:"testing",wins:0,losses:0,trendHits:0,source:"result"}));
+      await savePB("Results review: "+String(r.summary||""));
+      for(const f of fresh){await db.collection("posts").doc(f.id).update({learnedAt:Date.now()})}
+      st("learnStatus",String(r.summary||"Playbook updated."));
+    }catch(e){st("learnStatus",errCopy(e),true)}finally{btn.disabled=false}
+  };
+
+  // ---------- IDEAS ----------
+  $("ideaBtn").onclick=async()=>{
+    if(!needAI("ideaStatus"))return;
+    const btn=$("ideaBtn");btn.disabled=true;st("ideaStatus","Thinking up topics…");
+    const recent=trends.slice(0,3).map(b=>b.takeaway+"\n"+(b.posts||[]).map(x=>"- "+x.summary+": "+x.why).join("\n")).join("\n\n")||"(no trend data yet)";
+    const p=`Suggest LinkedIn post topics for the team to write for joblet.ai's CEO.\n\n${context()}\n\nPLAYBOOK:\n${rulesText()}\n\nRECENT TRENDS:\n${recent}\n\nReader: ${$("ideaReader").value}\n\nGive ${$("ideaCount").value} topics that ride current trends but that only this CEO could credibly write. Lean on proven rules; use some topics to test promising "testing" rules. ${STYLE} Never invent statistics; use [placeholder] where joblet data should go. Return ONLY a JSON array: [{"topic":"","hook":"opening line under 20 words","angle":"1-2 sentences","tests":"the playbook rule or variable this would test"}]`;
+    try{
+      const r=await sample.json(p,{modelTier:"default",cache:false});
+      const l=$("ideaList");l.replaceChildren();
+      (Array.isArray(r)?r:[]).forEach(i=>{const d=el("div","idea");d.append(el("span","tag",String(i.topic||"")),el("p","hook",String(i.hook||"")),el("p",null,String(i.angle||"")),el("div","small","Tests: "+String(i.tests||"")));l.appendChild(d)});
+      $("ideaWrap").hidden=false;st("ideaStatus","");
+    }catch(e){st("ideaStatus",errCopy(e),true)}finally{btn.disabled=false}
+  };
+  $("saveCtx").onclick=async()=>{meta={ctx:$("ctx").value,voice:$("voice").value};
+    await safe(async()=>{if(!db)throw{code:"nodb"};await db.doc("settings/context").set(meta);$("saveCtx").textContent="Saved";setTimeout(()=>$("saveCtx").textContent="Save context",1500)})};
+
+  // ---------- INIT ----------
+  $("ctx").value=meta.ctx;$("voice").value=meta.voice;
+  renderPB();renderTrends();renderPosts();
+  if(window.claude&&claude.use){
+    claude.use("sample").then(s=>{sample=s}).catch(()=>{});
+    claude.use("db").then(d=>{
+      db=d;if(!d){$("pbStats").textContent=errCopy({code:"nodb"});return}
+      const t=setTimeout(()=>{$("pbStats").textContent="Still loading the shared playbook…"},10000);
+      d.doc("playbook/main").onSnapshot(s=>{clearTimeout(t);const v=s.exists?s.data():null;pbExists=!!v;
+        pb={rules:v&&Array.isArray(v.rules)?v.rules.map(r=>Object.assign({},r)):[],changelog:v&&Array.isArray(v.changelog)?v.changelog.slice():[]};renderPB()},()=>{clearTimeout(t);$("pbStats").textContent="Couldn’t load the playbook. Reload to try again."});
+      d.collection("posts").orderBy("checkedAt","desc").limit(200).onSnapshot(s=>{posts=s.docs.map(x=>Object.assign({id:x.id},x.data()));renderPosts();renderPB()});
+      d.collection("trends").orderBy("at","desc").limit(30).onSnapshot(s=>{trends=s.docs.map(x=>x.data());renderTrends();renderPB()});
+      d.doc("settings/context").onSnapshot(s=>{if(s.exists){const v=s.data();meta={ctx:String(v.ctx||DEF_CTX),voice:String(v.voice||DEF_VOICE)};if(document.activeElement!==$("ctx"))$("ctx").value=meta.ctx;if(document.activeElement!==$("voice"))$("voice").value=meta.voice}});
+    }).catch(()=>{});
+  }
+})();
+</script>
+</body>
+</html>
